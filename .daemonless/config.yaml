@@ -9,20 +9,20 @@ build:
       args:
         FREEBSD_RELEASE: "15.1"
         PKG_BRANCH: quarterly
-      aliases: ["latest", "15", "15-pkg"]
     - tag: "15.1-pkg-latest"
       args:
         FREEBSD_RELEASE: "15.1"
         PKG_BRANCH: latest
-      aliases: ["15-latest", "15-pkg-latest"]
     - tag: "15.2-pkg"
       args:
         FREEBSD_RELEASE: "15.2"
         PKG_BRANCH: quarterly
+      aliases: ["latest", "15", "15-pkg"]
     - tag: "15.2-pkg-latest"
       args:
         FREEBSD_RELEASE: "15.2"
         PKG_BRANCH: latest
+      aliases: ["15-latest", "15-pkg-latest"]
 
 cit:
   mode: shell
