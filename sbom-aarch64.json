@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-15T12:33:44Z",
+  "generated": "2026-12-17T13:26:27Z",
   "image": "base-core",
   "tags": {
     "15.1-pkg-aarch64": {
       "app_version": "15.1",
       "arch": "aarch64",
-      "generated": "2026-12-15T12:28:21Z",
+      "generated": "2026-12-17T13:20:17Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -252,7 +252,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -308,7 +308,7 @@
     "15.1-pkg-latest-aarch64": {
       "app_version": "15.1",
       "arch": "aarch64",
-      "generated": "2026-12-15T12:28:27Z",
+      "generated": "2026-12-17T13:20:22Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -611,7 +611,7 @@
     "15.2-pkg-aarch64": {
       "app_version": "15.2",
       "arch": "aarch64",
-      "generated": "2026-12-15T12:28:32Z",
+      "generated": "2026-12-17T13:20:26Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -851,7 +851,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -907,7 +907,7 @@
     "15.2-pkg-latest-aarch64": {
       "app_version": "15.2",
       "arch": "aarch64",
-      "generated": "2026-12-15T12:28:36Z",
+      "generated": "2026-12-17T13:20:32Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
