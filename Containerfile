@@ -12,8 +12,8 @@ ARG PKG_BRANCH=quarterly
 ARG PACKAGES="FreeBSD-utilities FreeBSD-locales FreeBSD-dhclient jq ca_root_nss"
 ARG VERSION=""
 ARG PKG_CACHE_URL=""
-ARG PKG_SLIM_VERSION=0.1.3
-ARG PKG_SLIM_SHA256="03ad6d2961bef0cd5f09d470483d72f03e1e932737ed0080a414a6a6accfe6ab"
+ARG PKG_SLIM_VERSION=0.1.4
+ARG PKG_SLIM_SHA256="ef2866849e8eca120af8a62be9823f9ac1a429638f5ffe932c6c45eef24bf63c"
 
 LABEL org.opencontainers.image.title="FreeBSD Base Core" \
     org.opencontainers.image.description="Minimal FreeBSD base image without service supervision. Foundation for CLI tools and non-daemon containers." \
@@ -60,8 +60,6 @@ RUN cp /etc/pkg/FreeBSD.conf /tmp/FreeBSD.conf.public && \
     fi && \
     rm -rf /usr/local/etc/pkg/repos && \
     pkg update && \
-    pkg upgrade -y && \
-    pkg install -y ${PACKAGES} && \
     fetch -qo /tmp/pkg-slim.tar.gz \
       "https://github.com/daemonless/pkg-slim/archive/refs/tags/v${PKG_SLIM_VERSION}.tar.gz" && \
     sha256 -q -c "${PKG_SLIM_SHA256}" /tmp/pkg-slim.tar.gz && \
@@ -72,10 +70,13 @@ RUN cp /etc/pkg/FreeBSD.conf /tmp/FreeBSD.conf.public && \
     install -m 644 /usr/local/share/pkg-slim/pkg.conf /usr/local/etc/pkg.conf && \
     rm -rf /tmp/pkg-slim /tmp/pkg-slim.tar.gz "/tmp/pkg-slim-${PKG_SLIM_VERSION}.pkg" && \
     pkg-slim enable docs && \
-    pkg install -fy $(pkg query '%n %R' | awk '$2 == "FreeBSD-Ports" || $1 == "pkg" { print $1 }') && \
+    pkg install -fy -r FreeBSD-Ports pkg && \
+    pkg upgrade -y && \
+    pkg install -y ${PACKAGES} && \
     chmod 755 /usr/local/sbin && \
     pkg clean -ay && \
-    rm -rf /var/cache/pkg/* /var/db/pkg/repos/* && \
+    rm -rf /var/cache/pkg/* /var/db/pkg/repos/* /var/db/pkg/repo-*.sqlite \
+      /etc/hosts.pkgnew /etc/resolv.conf.pkgnew && \
     cp /tmp/FreeBSD.conf.public /etc/pkg/FreeBSD.conf && \
     rm -f /tmp/FreeBSD.conf.public
 
