@@ -5,24 +5,26 @@ build:
     - amd64
     - aarch64
   variants:
-    - tag: "15.1-pkg"
+    - tag: "15.1"
       args:
         FREEBSD_RELEASE: "15.1"
         PKG_BRANCH: quarterly
-    - tag: "15.1-pkg-latest"
+      aliases: ["15.1-pkg"]
+    - tag: "15.1-latest"
       args:
         FREEBSD_RELEASE: "15.1"
         PKG_BRANCH: latest
-    - tag: "15.2-pkg"
+      aliases: ["15.1-pkg-latest"]
+    - tag: "15.2"
       args:
         FREEBSD_RELEASE: "15.2"
         PKG_BRANCH: quarterly
-      aliases: ["latest", "15", "15-pkg"]
-    - tag: "15.2-pkg-latest"
+      aliases: ["latest", "15", "15-quarterly", "pkg", "15.2-pkg", "15-pkg"]
+    - tag: "15.2-latest"
       args:
         FREEBSD_RELEASE: "15.2"
         PKG_BRANCH: latest
-      aliases: ["15-latest", "15-pkg-latest"]
+      aliases: ["15-latest", "pkg-latest", "15.2-pkg-latest", "15-pkg-latest"]
 
 cit:
   mode: shell
