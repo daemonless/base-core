@@ -26,7 +26,6 @@ LABEL org.opencontainers.image.title="FreeBSD Base Core" \
     io.daemonless.category="Base" \
     io.daemonless.packages="${PACKAGES}"
 
-ENV ASSUME_ALWAYS_YES=yes
 ENV LANG=C.UTF-8
 ENV PUID=1000
 ENV PGID=1000
@@ -52,7 +51,8 @@ RUN mkdir -p /etc/pkg && \
       '  enabled: yes' \
       '}' > /etc/pkg/FreeBSD.conf
 
-RUN cp /etc/pkg/FreeBSD.conf /tmp/FreeBSD.conf.public && \
+RUN export ASSUME_ALWAYS_YES=yes && \
+    cp /etc/pkg/FreeBSD.conf /tmp/FreeBSD.conf.public && \
     if [ -n "${PKG_CACHE_URL}" ]; then \
       sed -e "s|pkg+https://pkg.FreeBSD.org|http://${PKG_CACHE_URL}|g" \
           -e 's|mirror_type: "srv"|mirror_type: "none"|g' \
