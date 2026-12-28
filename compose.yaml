@@ -10,7 +10,7 @@ x-daemonless:
   repo_url: "https://github.com/daemonless/base-core"
   upstream_url: "https://github.com/freebsd/freebsd-src"
   web_url: "https://www.freebsd.org/"
-  user: "bsd"
+  user: "root"
   upstream_binary: false
   appjail: false
 
