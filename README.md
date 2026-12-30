@@ -20,13 +20,13 @@ Minimal FreeBSD base image without service supervision. Foundation for CLI tools
 ## Version Tags
 | Tag | Description | Best For |
 | :--- | :--- | :--- |
-| `15.1` / `15.1-pkg` | **FreeBSD Port**. Built from FreeBSD packages. | Production stability. |
-| `15.1-latest` / `15.1-pkg-latest` | **FreeBSD Port**. Built from FreeBSD packages. | Production stability. |
-| `15` / `15-pkg` / `15-quarterly` / `15.2` / `15.2-pkg` / `latest` / `pkg` | **FreeBSD Port**. Built from FreeBSD packages. | Production stability. |
-| `15-latest` / `15-pkg-latest` / `15.2-latest` / `15.2-pkg-latest` / `pkg-latest` | **FreeBSD Port**. Built from FreeBSD packages. | Production stability. |
+| `15.1` / `15.1-pkg` | **FreeBSD 15.1 Quarterly**. Stable quarterly packages. | Alternative build. |
+| `15.1-latest` / `15.1-pkg-latest` | **FreeBSD 15.1 Latest**. Rolling package updates. | Alternative build. |
+| `15` / `15-pkg` / `15-quarterly` / `15.2` / `15.2-pkg` / `latest` / `pkg` | **FreeBSD 15.2 Quarterly**. Stable quarterly packages. | Most users — recommended. |
+| `15-latest` / `15-pkg-latest` / `15.2-latest` / `15.2-pkg-latest` / `pkg-latest` | **FreeBSD 15.2 Latest**. Rolling package updates. | Alternative build. |
 
 **Architectures:** amd64, aarch64
-**User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
+**User:** `root` — the service process stays root by design, not dropped to `bsd`
 **Base:** FreeBSD 15.1
 
 ---
