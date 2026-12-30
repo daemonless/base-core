@@ -5,33 +5,18 @@
 # --------------------------------------------------------------------------
 
 ARG FREEBSD_RELEASE=15.2
-FROM ghcr.io/freebsd/freebsd-runtime:${FREEBSD_RELEASE}
+ARG DSU_VERSION=0.1.1
+ARG DAEMONLESS_TOOLS_VERSION=0.1.0
+
+# --- Stage 1: common OS base + pkg-slim + runtime packages ---
+FROM ghcr.io/freebsd/freebsd-runtime:${FREEBSD_RELEASE} AS base
 
 ARG FREEBSD_MAJOR=15
 ARG PKG_BRANCH=quarterly
 ARG PACKAGES="FreeBSD-utilities FreeBSD-locales FreeBSD-dhclient jq ca_root_nss"
-ARG VERSION=""
 ARG PKG_CACHE_URL=""
 ARG PKG_SLIM_VERSION=0.1.5
 ARG PKG_SLIM_SHA256="e0fdb8aab2f654542d1f8c28657c387c93128c585fb48d3dafede50e59f86efe"
-
-LABEL org.opencontainers.image.title="FreeBSD Base Core" \
-    org.opencontainers.image.description="Minimal FreeBSD base image without service supervision. Foundation for CLI tools and non-daemon containers." \
-    org.opencontainers.image.source="https://github.com/daemonless/base-core" \
-    org.opencontainers.image.url="https://github.com/daemonless/base-core" \
-    org.opencontainers.image.licenses="BSD-2-Clause" \
-    org.opencontainers.image.vendor="daemonless" \
-    org.opencontainers.image.authors="daemonless" \
-    io.daemonless.type="base" \
-    io.daemonless.category="Base" \
-    io.daemonless.packages="${PACKAGES}"
-
-ENV LANG=C.UTF-8
-ENV PUID=1000
-ENV PGID=1000
-ENV TZ=UTC
-
-COPY root/ /
 
 RUN mkdir -p /etc/pkg && \
     printf '%s\n' \
@@ -76,11 +61,63 @@ RUN export ASSUME_ALWAYS_YES=yes && \
     chmod 755 /usr/local/sbin && \
     pkg clean -ay && \
     rm -rf /var/cache/pkg/* /var/db/pkg/repos/* /var/db/pkg/repo-*.sqlite \
-      /etc/hosts.pkgnew /etc/resolv.conf.pkgnew && \
-    cp /tmp/FreeBSD.conf.public /etc/pkg/FreeBSD.conf && \
-    rm -f /tmp/FreeBSD.conf.public
+      /etc/hosts.pkgnew /etc/resolv.conf.pkgnew
 
-RUN pw groupadd -n bsd -g 1000 && \
+# --- Stage 2: compile dsu and daemonless-tools as FreeBSD packages ---
+FROM base AS tools-builder
+
+ARG DSU_VERSION
+ARG DSU_SHA256="96885ab9da553fc33cdfebbe5cfeb6fa7d2eed213fce5e7d76f00e6821dddbbc"
+ARG DAEMONLESS_TOOLS_VERSION
+ARG DAEMONLESS_TOOLS_SHA256="bf93ff2ca4898e3081c4aa93f5cb1d7c7ac9bca7059d886e3af5f251646cc7f1"
+
+RUN pkg update && pkg install -y \
+        FreeBSD-clang FreeBSD-clibs-dev FreeBSD-toolchain \
+        FreeBSD-runtime-dev FreeBSD-openssl-dev FreeBSD-bmake && \
+    pkg clean -ay && rm -rf /var/cache/pkg/* /var/db/pkg/repos/* /var/db/pkg/repo-*.sqlite && \
+    fetch -qo /tmp/dsu.tar.gz \
+        "https://github.com/daemonless/dsu/archive/refs/tags/v${DSU_VERSION}.tar.gz" && \
+    sha256 -q -c "${DSU_SHA256}" /tmp/dsu.tar.gz && \
+    mkdir /tmp/dsu && tar -xf /tmp/dsu.tar.gz -C /tmp/dsu --strip-components=1 && \
+    sh /tmp/dsu/pkg/build.sh /tmp && \
+    fetch -qo /tmp/daemonless-tools.tar.gz \
+        "https://github.com/daemonless/daemonless-tools/archive/refs/tags/v${DAEMONLESS_TOOLS_VERSION}.tar.gz" && \
+    sha256 -q -c "${DAEMONLESS_TOOLS_SHA256}" /tmp/daemonless-tools.tar.gz && \
+    mkdir /tmp/daemonless-tools && tar -xf /tmp/daemonless-tools.tar.gz -C /tmp/daemonless-tools --strip-components=1 && \
+    sh /tmp/daemonless-tools/pkg/build.sh /tmp
+
+# --- Stage 3: final production base-core ---
+FROM base
+
+ARG DSU_VERSION
+ARG DAEMONLESS_TOOLS_VERSION
+ARG PACKAGES="FreeBSD-utilities FreeBSD-locales FreeBSD-dhclient jq ca_root_nss"
+ARG VERSION=""
+
+LABEL org.opencontainers.image.title="FreeBSD Base Core" \
+    org.opencontainers.image.description="Minimal FreeBSD base image without service supervision. Foundation for CLI tools and non-daemon containers." \
+    org.opencontainers.image.source="https://github.com/daemonless/base-core" \
+    org.opencontainers.image.url="https://github.com/daemonless/base-core" \
+    org.opencontainers.image.licenses="BSD-2-Clause" \
+    org.opencontainers.image.vendor="daemonless" \
+    org.opencontainers.image.authors="daemonless" \
+    io.daemonless.type="base" \
+    io.daemonless.category="Base" \
+    io.daemonless.packages="${PACKAGES}"
+
+ENV LANG=C.UTF-8
+ENV PUID=1000
+ENV PGID=1000
+ENV TZ=UTC
+
+COPY root/ /
+COPY --from=tools-builder /tmp/dsu-*.pkg /tmp/daemonless-tools-*.pkg /tmp/
+
+RUN pkg add "/tmp/dsu-${DSU_VERSION}.pkg" "/tmp/daemonless-tools-${DAEMONLESS_TOOLS_VERSION}.pkg" && \
+    rm -f /tmp/dsu-*.pkg /tmp/daemonless-tools-*.pkg && \
+    cp /tmp/FreeBSD.conf.public /etc/pkg/FreeBSD.conf && \
+    rm -f /tmp/FreeBSD.conf.public && \
+    pw groupadd -n bsd -g 1000 && \
     pw useradd -n bsd -u 1000 -g bsd -d /config -s /bin/sh -c "Container User" && \
     mkdir -p /config && \
     chown bsd:bsd /config
