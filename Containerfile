@@ -5,6 +5,7 @@
 # --------------------------------------------------------------------------
 
 ARG FREEBSD_RELEASE=15.2
+ARG PKG_BRANCH=quarterly
 ARG DSU_VERSION=0.1.1
 ARG DAEMONLESS_TOOLS_VERSION=0.1.1
 
@@ -12,7 +13,7 @@ ARG DAEMONLESS_TOOLS_VERSION=0.1.1
 FROM ghcr.io/freebsd/freebsd-runtime:${FREEBSD_RELEASE} AS base
 
 ARG FREEBSD_MAJOR=15
-ARG PKG_BRANCH=quarterly
+ARG PKG_BRANCH
 ARG PACKAGES="FreeBSD-utilities FreeBSD-locales FreeBSD-dhclient jq ca_root_nss"
 ARG PKG_CACHE_URL=""
 ARG PKG_SLIM_VERSION=0.1.5
@@ -89,6 +90,7 @@ RUN pkg update && pkg install -y \
 # --- Stage 3: final production base-core ---
 FROM base
 
+ARG PKG_BRANCH
 ARG DSU_VERSION
 ARG DAEMONLESS_TOOLS_VERSION
 ARG PACKAGES="FreeBSD-utilities FreeBSD-locales FreeBSD-dhclient jq ca_root_nss"
@@ -96,13 +98,14 @@ ARG VERSION=""
 
 LABEL org.opencontainers.image.title="FreeBSD Base Core" \
     org.opencontainers.image.description="Minimal FreeBSD base image without service supervision. Foundation for CLI tools and non-daemon containers." \
-    org.opencontainers.image.source="https://github.com/daemonless/base-core" \
-    org.opencontainers.image.url="https://github.com/daemonless/base-core" \
+    org.opencontainers.image.source="https://github.com/daemonless/wt-base-core-pkg-branch" \
+    org.opencontainers.image.url="https://github.com/daemonless/wt-base-core-pkg-branch" \
     org.opencontainers.image.licenses="BSD-2-Clause" \
     org.opencontainers.image.vendor="daemonless" \
     org.opencontainers.image.authors="daemonless" \
     io.daemonless.type="base" \
     io.daemonless.category="Base" \
+    io.daemonless.pkg-branch="${PKG_BRANCH}" \
     io.daemonless.packages="${PACKAGES}"
 
 ENV LANG=C.UTF-8
