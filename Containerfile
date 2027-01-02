@@ -7,7 +7,7 @@
 ARG FREEBSD_RELEASE=15.2
 ARG PKG_BRANCH=quarterly
 ARG DSU_VERSION=0.1.1
-ARG DAEMONLESS_TOOLS_VERSION=0.1.2
+ARG DAEMONLESS_TOOLS_VERSION=0.1.3
 
 # --- Stage 1: common OS base + pkg-slim + runtime packages ---
 FROM ghcr.io/freebsd/freebsd-runtime:${FREEBSD_RELEASE} AS base
@@ -70,7 +70,7 @@ FROM base AS tools-builder
 ARG DSU_VERSION
 ARG DSU_SHA256="96885ab9da553fc33cdfebbe5cfeb6fa7d2eed213fce5e7d76f00e6821dddbbc"
 ARG DAEMONLESS_TOOLS_VERSION
-ARG DAEMONLESS_TOOLS_SHA256="192481b94390b31db2b2d886fe6072ec05be63c3939b384d1b9c590bf65e460e"
+ARG DAEMONLESS_TOOLS_SHA256="89410487d1964c4a5efdafccf05fe1be972d96b340d433c5f6558afbb55ea18c"
 
 RUN pkg update && pkg install -y \
         FreeBSD-clang FreeBSD-clibs-dev FreeBSD-toolchain \
