@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-31T17:42:42Z",
+  "generated": "2027-01-02T10:52:23Z",
   "image": "base-core",
   "tags": {
     "15.1-aarch64": {
       "app_version": "15.1",
       "arch": "aarch64",
-      "generated": "2026-12-31T17:37:34Z",
+      "generated": "2027-01-02T10:47:47Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -259,7 +259,7 @@
               "BSD2CLAUSE"
             ],
             "name": "daemonless-tools",
-            "version": "0.1.1"
+            "version": "0.1.2"
           },
           {
             "licenses": [
@@ -322,7 +322,7 @@
     "15.1-latest-aarch64": {
       "app_version": "15.1",
       "arch": "aarch64",
-      "generated": "2026-12-31T17:37:39Z",
+      "generated": "2027-01-02T10:47:52Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -576,7 +576,7 @@
               "BSD2CLAUSE"
             ],
             "name": "daemonless-tools",
-            "version": "0.1.1"
+            "version": "0.1.2"
           },
           {
             "licenses": [
@@ -639,7 +639,7 @@
     "15.2-aarch64": {
       "app_version": "15.2",
       "arch": "aarch64",
-      "generated": "2026-12-31T17:37:43Z",
+      "generated": "2027-01-02T10:47:56Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -886,7 +886,7 @@
               "BSD2CLAUSE"
             ],
             "name": "daemonless-tools",
-            "version": "0.1.1"
+            "version": "0.1.2"
           },
           {
             "licenses": [
@@ -949,7 +949,7 @@
     "15.2-latest-aarch64": {
       "app_version": "15.2",
       "arch": "aarch64",
-      "generated": "2026-12-31T17:37:47Z",
+      "generated": "2027-01-02T10:48:00Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1196,7 +1196,7 @@
               "BSD2CLAUSE"
             ],
             "name": "daemonless-tools",
-            "version": "0.1.1"
+            "version": "0.1.2"
           },
           {
             "licenses": [
